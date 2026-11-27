@@ -1,1 +1,69 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --bg: #f7f5ff; --card: #ffffff; --acc: #7c5cff; --acc-soft: #ece7ff;
+  --txt: #241b4d; --mut: #7a72a8; --borde: #e6e0ff; --rojo: #e5484d;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--txt); line-height: 1.5; }
+
+.top { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 24px; background: rgba(255,255,255,.9); backdrop-filter: blur(8px); border-bottom: 1px solid var(--borde); }
+.marca { font-size: 1.3rem; font-weight: 800; color: var(--acc); }
+
+.contenedor { max-width: 1000px; margin: 0 auto; padding: 32px 20px 60px; }
+h2 { font-size: 1.4rem; margin: 28px 0 16px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--borde); border-radius: 14px; padding: 18px;
+  box-shadow: 0 2px 8px rgba(124,92,255,.06); }
+.card-top { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+.card h3 { font-size: 1.05rem; }
+.card small { color: var(--mut); }
+.avatar { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+  font-weight: 700; background: var(--acc-soft); color: var(--acc); }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { font-size: .75rem; padding: 2px 10px; border-radius: 99px; background: var(--acc-soft); color: var(--acc); }
+.tag.estado { background: #e6f7ee; color: #1a8a4f; }
+.detalle { margin: 10px 0; color: var(--mut); font-size: .9rem; }
+
+.acciones { display: flex; gap: 8px; justify-content: flex-end; }
+.btn { border: 1px solid var(--borde); background: #fff; color: var(--txt); padding: 7px 14px;
+  border-radius: 10px; cursor: pointer; font-size: .9rem; }
+.btn:hover { background: var(--acc-soft); }
+.btn.primario { background: var(--acc); border-color: var(--acc); color: #fff; }
+.btn.primario:hover { filter: brightness(1.08); }
+.btn.peligro { color: var(--rojo); }
+.btn.peligro:hover { background: #ffecec; }
+.vacio { color: var(--mut); }
+
+.lista { list-style: none; display: grid; gap: 10px; }
+.lista li { background: var(--card); border: 1px solid var(--borde); border-radius: 12px; padding: 12px 16px; }
+.lista small { color: var(--mut); }
+
+.overlay { position: fixed; inset: 0; background: rgba(36,27,77,.45); display: grid; place-items: center; padding: 16px; z-index: 10; }
+.modal { background: #fff; border-radius: 16px; padding: 24px; width: 100%; max-width: 420px;
+  max-height: 90vh; overflow-y: auto; display: grid; gap: 12px; }
+.modal h3 { font-size: 1.2rem; }
+.modal label { display: grid; gap: 4px; font-size: .85rem; color: var(--mut); }
+.modal input, .modal select { padding: 9px 12px; border: 1px solid var(--borde); border-radius: 10px;
+  font-size: 1rem; color: var(--txt); background: #fff; }
+.modal input:focus, .modal select:focus { outline: 2px solid var(--acc); border-color: transparent; }
+.encabezado { display: flex; justify-content: space-between; align-items: center; }
+.lista li { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.filtros {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.filtros input,
+.filtros select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+}
+
+.filtros input {
+  flex: 1;
+  min-width: 220px;
+}
